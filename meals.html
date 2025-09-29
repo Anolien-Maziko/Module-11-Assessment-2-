@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Restaurant App | Meals</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="fontawesome/css/all.css" />
+
+  <style>
+    /* ================== Header ================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* centers the logo */
+      padding: 0 60px; /* space for back arrow and cart icon */
+      z-index: 1000;
+      box-sizing: border-box;
+    }
+
+    /* Back arrow on the left */
+    .header a {
+      position: absolute;
+      left: 15px;
+      color: #fff;
+      font-size: 24px;
+      text-decoration: none;
+    }
+
+    /* Logo centered */
+    .header img {
+      height: 40px;
+      position: relative;
+    }
+
+    /* ================== Cart Icon ================== */
+    .cart-icon {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .cart-icon .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: red;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    /* ================== Meals List ================== */
+    #meals {
+      padding-top: 80px; /* space for fixed header */
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .meals-list {
+      margin-bottom: 15px;
+    }
+
+    .meals-list-item {
+      border: 3px solid #ffffff;
+      border-radius: 8px;
+      padding: 15px;
+      background-color: rgba(0,0,0,0.4);
+      color: #ffffff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .meals-list-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .meals-list-item h1 {
+      font-size: 20px;
+      margin: 0 0 5px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meals-list-item p {
+      font-size: 14px;
+      font-style: italic;
+      margin: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+
+<body class="body-meals">
+
+  <!-- Header -->
+  <div class="header">
+    <a href="index.html">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    </a>
+    <img src="images/logo-text.png" alt="Restaurant Logo" />
+  </div>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="openCart()" title="View Cart">
+    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+    <span class="cart-count" id="cart-count">0</span>
+  </div>
+
+  <!-- Meals List -->
+  <main id="meals">
+    <div class="meals-list">
+      <a href="alooparatha.html">
+        <div class="meals-list-item">
+          <h1>Aloo Paratha <i class="fa fa-chevron-right"></i></h1>
+          <p>Soft golden flatbread stuffed with potato filling</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="meals-list">
+      <a href="lambcurry.html">
+        <div class="meals-list-item">
+          <h1>Lamb Curry <i class="fa fa-chevron-right"></i></h1>
+          <p>Tender lamb cooked in rich, spiced gravy</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="meals-list">
+      <a href="butterchicken.html">
+        <div class="meals-list-item">
+          <h1>Butter Chicken <i class="fa fa-chevron-right"></i></h1>
+          <p>Succulent chicken in a creamy tomato sauce</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="meals-list">
+      <a href="steakrice.html">
+        <div class="meals-list-item">
+          <h1>Steak Rice <i class="fa fa-chevron-right"></i></h1>
+          <p>Grilled steak served with fragrant seasoned rice</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="meals-list">
+      <a href="tandoorichicken.html">
+        <div class="meals-list-item">
+          <h1>Tandoori Chicken <i class="fa fa-chevron-right"></i></h1>
+          <p>Chicken marinated in yogurt and spices, grilled to perfection</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    function getCart() {
+      const cart = localStorage.getItem('cart');
+      return cart ? JSON.parse(cart) : [];
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    function openCart() {
+      window.location.href = 'cart.html';
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

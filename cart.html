@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fontawesome/css/all.css">
+<style>
+/* CART PAGE STYLES */
+.body-cart {
+    background-image: url('./images/background-01-land.png'); /* your chosen background */
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #ffffff; /* all text white */
+    min-height: 100vh;
+    padding-top: 70px; /* space for fixed header */
+}
+
+/* Header */
+.header {
+    background-color: #000000; /* dark header */
+    width: 100%;
+    height: 50px;
+    top: 0;
+    position: fixed;
+    overflow: hidden;
+    text-align: center;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.header i {
+    float: left;
+    padding: 0;
+    margin-right: 10px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.header img {
+    height: 30px;
+}
+
+/* Cart Icon */
+.cart-icon {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.cart-icon .cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #e67e22;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 50%;
+    padding: 2px 7px;
+}
+
+/* Cart Items */
+.meals-list-item {
+    border: 2px solid #ffffff;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.4); /* semi-transparent black behind text */
+}
+
+.meals-list-item h1,
+.meals-list-item p {
+    color: #ffffff;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    background-color: #e67e22;
+    color: white;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.quantity-controls button:hover {
+    background-color: #cf711f;
+}
+
+.quantity-controls input {
+    width: 40px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Order Notes */
+.order-notes, .payment-options {
+    background: rgba(0,0,0,0.5); /* semi-transparent black */
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 800px;
+}
+
+.order-notes h2, .payment-options h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.order-notes textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+/* Payment option labels */
+.payment-options label {
+    display: block;
+    margin: 5px 0;
+    font-size: 16px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+/* Place Order Button */
+button.place-order {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button.place-order:hover {
+    background-color: #cf711f;
+}
+</style>
+</head>
+<body class="body-cart">
+
+<!-- HEADER -->
+<div class="header">
+    <i class="fas fa-arrow-left" onclick="history.back()"></i>
+    <img src="images/logo-text.png" alt="Logo">
+    <div class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </div>
+</div>
+
+<!-- THANK YOU MESSAGE -->
+<div style="width:90%; max-width:800px; margin:auto; text-align:center; margin-bottom:20px;">
+    <h2 style="color:#ffffff;">Thank you for ordering with us! 🍽️</h2>
+    <p style="color:#ffffff;">We appreciate your support and hope you enjoy your meal.</p>
+</div>
+
+<!-- CART ITEMS -->
+<div id="cart" style="width:90%; max-width:800px; margin:auto;">
+    <!-- Items dynamically inserted here -->
+</div>
+
+<!-- ORDER NOTES -->
+<div class="order-notes">
+    <h2>Order Notes / Instructions</h2>
+    <textarea id="order-notes" placeholder="Add any special instructions here..."></textarea>
+</div>
+
+<!-- PAYMENT OPTIONS -->
+<div class="payment-options">
+    <h2>Payment Method</h2>
+    <label><input type="radio" name="payment" value="card" checked> Card</label>
+    <label><input type="radio" name="payment" value="eft"> EFT</label>
+    <label><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+</div>
+
+<!-- PLACE ORDER BUTTON -->
+<div style="width:90%; max-width:800px; margin:auto; text-align:center; margin-top:20px;">
+    <button class="place-order" onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+// GET CART FROM LOCALSTORAGE
+function getCart() {
+    const cart = localStorage.getItem('cart');
+    return cart ? JSON.parse(cart) : [];
+}
+
+// SAVE CART
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// UPDATE CART COUNT
+function updateCartCount() {
+    const cart = getCart();
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cart-count').textContent = count;
+}
+
+// REMOVE ITEM
+function removeItem(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
+
+// INCREASE QUANTITY
+function increaseQty(index) {
+    const cart = getCart();
+    cart[index].quantity++;
+    saveCart(cart);
+    renderCart();
+}
+
+// DECREASE QUANTITY
+function decreaseQty(index) {
+    const cart = getCart();
+    if(cart[index].quantity > 1) cart[index].quantity--;
+    saveCart(cart);
+    renderCart();
+}
+
+// RENDER CART
+function renderCart() {
+    const cart = getCart();
+    const cartContainer = document.getElementById('cart');
+    cartContainer.innerHTML = '';
+
+    if(cart.length === 0){
+        cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+    } else {
+        cart.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'meals-list-item';
+            div.innerHTML = `
+                <h1>${item.name}</h1>
+                <p>Serving: ${item.serving} | Price: R${item.price} each</p>
+                <p>Quantity: ${item.quantity}</p>
+                <i class="fas fa-trash" style="cursor:pointer;" onclick="removeItem(${index})"></i>
+                <div class="quantity-controls">
+                    <button onclick="decreaseQty(${index})">-</button>
+                    <input type="text" value="${item.quantity}" readonly>
+                    <button onclick="increaseQty(${index})">+</button>
+                </div>
+            `;
+            cartContainer.appendChild(div);
+        });
+    }
+
+    updateCartCount();
+}
+
+// PLACE ORDER
+function placeOrder() {
+    const cart = getCart();
+    const notes = document.getElementById('order-notes').value;
+    const payment = document.querySelector('input[name="payment"]:checked').value;
+
+    if(cart.length === 0){
+        alert('Your cart is empty!');
+        return;
+    }
+
+    console.log('Order placed:', {cart, notes, payment});
+    alert('Order placed successfully!');
+
+    localStorage.removeItem('cart');
+    renderCart();
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,311 @@
+/* ================== GLOBAL STYLES ================== */
+html, body {
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+/* ================== PAGE BACKGROUNDS ================== */
+.body-home, .body-meals, .body-cart {
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh; /* full viewport height */
+}
+
+.body-home { background-image: url('./images/background-01-land.png'); }
+.body-meals { background-image: url('./images/background-02-port.png'); }
+
+/* Mobile landscape adjustments */
+@media only screen and (min-width: 720px) {
+    .body-home { background-image: url('./images/background-01-land.png'); }
+    .body-meals { background-image: url('./images/background-02-land.png'); }
+}
+
+/* ================== HEADER ================== */
+.header {
+    background-color: #000000; /* dark header */
+    width: 100%;
+    height: 50px;
+    top: 0;
+    position: fixed;
+    overflow: hidden;
+    text-align: center;
+    z-index: 1000;
+}
+
+.header i {
+    float: left;
+    padding: 17px 0 0 17px;
+    color: #ffffff; /* arrow color */
+}
+
+.header img {
+    width: 150px;
+    padding-top: 14px;
+    padding-right: 25px;
+}
+
+/* ================== HOME PAGE ================== */
+#home-logo-img {
+    width: 50px;
+    display: block;
+    margin: auto;
+    padding: 25px 10px 10px 10px;
+}
+
+#home-logo-text {
+    width: auto;
+    display: block;
+    margin: auto;
+    padding: 25px;
+}
+
+/* Home menu items */
+.home-menu-item {
+    text-decoration: none;
+    text-transform: uppercase;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    border: 5px solid white;
+    display: block;
+    margin: auto;
+    margin-bottom: 10px;
+    width: 80%;
+}
+
+/* ================== MEALS PAGE ================== */
+#meals {
+    padding-top: 50px;
+}
+
+.meals-list a {
+    text-decoration: none;
+}
+
+.meals-list-item {
+    border: 5px solid #ffffff;
+    margin: 10px;
+}
+
+.meals-list-item h1 {
+    font-weight: bold;
+    font-size: 20px;
+    color: #ffffff;
+    padding-left: 10px;
+}
+
+.meals-list-item i {
+    float: right;
+    color: #ffffff;
+    padding-right: 10px;
+}
+
+.meals-list-item p {
+    font-size: 15px;
+    font-style: italic;
+    color: #f5f5f5;
+    margin-top: -7px;
+    padding-left: 10px;
+}
+
+/* ================== RECIPE PAGE ================== */
+#recipe {
+    padding-top: 50px;
+}
+
+.recipe-details img {
+    width: 100%;
+}
+
+.recipe-details h1 {
+    font-size: 25px;
+    text-align: center;
+    border: 5px solid #1a1a1a;
+    margin: 10px;
+    padding: 5px;
+}
+
+.recipe-details h2 {
+    font-size: 20px;
+    text-align: left;
+    margin: 0;
+    margin-left: 10px;
+}
+
+.recipe-details-info {
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.recipe-details-info p {
+    font-size: 13px;
+    display: inline-block;
+}
+
+.recipe-details-ingredients label {
+    line-height: 25px;
+    margin-left: 10px;
+}
+
+.recipe-details-steps {
+    padding-top: 20px;
+}
+
+.recipe-details-steps ol {
+    padding-left: 28px;
+}
+
+/* ================== CART & CHECKOUT ================== */
+/* Cart icon fixed top-right */
+.cart-icon {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+    color: #ffffff; /* ensures icon shows on dark header */
+    font-size: 24px;
+    z-index: 1001;
+}
+
+.cart-icon .cart-count {
+    background-color: red;
+    color: white;
+    font-size: 14px;
+    border-radius: 50%;
+    padding: 2px 6px;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    font-weight: bold;
+}
+
+/* Quantity controls */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    background-color: #e67e22;
+    color: white;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.quantity-controls button:hover {
+    background-color: #cf711f;
+}
+
+.quantity-controls input {
+    width: 40px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Serving and payment option labels */
+.serving-options label, .payment-options label {
+    display: block;
+    margin: 5px 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Add to cart & place order buttons */
+.add-to-cart button, button.place-order {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart button:hover, button.place-order:hover {
+    background-color: #cf711f;
+}
+
+/* Order notes & payment sections */
+.order-notes, .payment-options {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.order-notes h2, .payment-options h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #333;
+}
+
+.order-notes textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+/* ================== CART PAGE VISIBILITY ================== */
+.body-cart .header i {
+    color: #ffffff; /* ensure back arrow remains visible */
+}
+
+.body-cart .cart-icon {
+    color: #ffffff; /* ensure trolley remains visible */
+}
+
+/* ================== RESPONSIVE LAYOUT ================== */
+@media only screen and (min-width: 600px) {
+    #meals, #recipe {
+        width: 80%;
+        margin: auto;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    #meals, #recipe {
+        width: 60%;
+        margin: auto;
+    }
+}
+
+@media only screen and (min-width: 1500px) {
+    #meals, #recipe {
+        width: 40%;
+        margin: auto;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+

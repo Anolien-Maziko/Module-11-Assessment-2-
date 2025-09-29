@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Restaurant App | Desserts</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fontawesome/css/all.css">
+    <style>
+        /* Cart icon styles */
+        .cart-icon {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .cart-icon .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #e67e22;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 50%;
+            padding: 2px 7px;
+        }
+    </style>
+</head>
+
+<body class="body-meals">
+
+    <div class="header">
+        <a href="index.html">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <img src="images/logo-text.png" alt="Logo">
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="openCart()" title="View Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </div>
+
+    <div id="desserts" style="padding-top: 60px;"><!-- add padding to avoid header overlap -->
+
+        <!-- Gulab Jamun -->
+        <div class="meals-list">
+            <a href="gulabjamun.html">
+                <div class="meals-list-item">
+                    <h1>Gulab Jamun <i class="fa fa-chevron-right"></i></h1>
+                    <p>Soft milk-based dumplings soaked in rose-flavored syrup</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Rasgulla -->
+        <div class="meals-list">
+            <a href="rasgulla.html">
+                <div class="meals-list-item">
+                    <h1>Rasgulla <i class="fa fa-chevron-right"></i></h1>
+                    <p>Spongy cottage-cheese balls in light sugar syrup</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Kheer -->
+        <div class="meals-list">
+            <a href="kheer.html">
+                <div class="meals-list-item">
+                    <h1>Kheer <i class="fa fa-chevron-right"></i></h1>
+                    <p>Classic Indian rice pudding flavored with cardamom and nuts</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to get cart from localStorage or empty array
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        // Function to update the cart count badge
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // On page load, update cart count
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+
+        // Open cart page
+        function openCart() {
+            window.location.href = 'cart.html';
+        }
+    </script>
+
+</body>
+</html>
+

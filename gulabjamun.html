@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant App | Desserts | Gulab Jamun</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fontawesome/css/all.css">
+    <style>
+        /* Layout for recipe page */
+        .recipe-details-meta,
+        .recipe-description,
+        .serving-options,
+        .quantity-controls,
+        .add-to-cart {
+            margin: 20px 0;
+        }
+
+        .serving-options label {
+            display: block;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .quantity-controls input {
+            width: 40px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .add-to-cart button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .add-to-cart button:hover {
+            background-color: #cf711f;
+        }
+
+        /* Header and cart */
+        .cart-icon {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .cart-icon .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #e67e22;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 50%;
+            padding: 2px 7px;
+        }
+
+        body.body-recipes {
+            padding-top: 60px;
+        }
+
+        .header {
+            position: fixed;
+            width: 100%;
+            height: 50px;
+            top: 0;
+            background-color: #black;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .header a {
+            position: absolute;
+            left: 15px;
+            color: black;
+            font-size: 24px;
+            text-decoration: none;
+        }
+
+        .header img {
+            height: 30px;
+        }
+    </style>
+</head>
+
+<body class="body-recipes">
+
+    <div class="header">
+        <a href="desserts.html" title="Back to Desserts">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <img src="images/logo-text.png" alt="Logo">
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="openCart()" title="View Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </div>
+
+    <div id="recipe">
+
+        <div class="recipe-details">
+            <img src="images/gulabjamun.png" alt="Gulab Jamun">
+
+            <h1>Gulab Jamun</h1>
+
+            <!-- Price -->
+            <div class="recipe-details-meta">
+                <p><strong>Price:</strong> R30</p>
+            </div>
+
+            <!-- Description -->
+            <div class="recipe-description">
+                <p>
+                    Gulab Jamun are soft, melt-in-the-mouth milk-solid dumplings soaked in fragrant rose cardamom syrup—an iconic Indian dessert.
+                </p>
+            </div>
+
+            <!-- Serving Options -->
+            <div class="serving-options">
+                <h3>Choose Your Serving Option:</h3>
+                <label>
+                    <input type="radio" name="serving" value="2 Pieces" checked> 2 Pieces
+                </label>
+                <label>
+                    <input type="radio" name="serving" value="4 Pieces"> 4 Pieces
+                </label>
+                <label>
+                    <input type="radio" name="serving" value="6 Pieces"> 6 Pieces
+                </label>
+            </div>
+
+            <!-- Quantity Controls -->
+            <div class="quantity-controls">
+                <button onclick="decreaseQuantity()">-</button>
+                <input type="text" id="quantity" value="1" readonly>
+                <button onclick="increaseQuantity()">+</button>
+            </div>
+
+            <!-- Add to Cart -->
+            <div class="add-to-cart">
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function increaseQuantity() {
+            let qty = document.getElementById("quantity");
+            qty.value = parseInt(qty.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            let qty = document.getElementById("quantity");
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function addToCart() {
+            const qty = parseInt(document.getElementById("quantity").value);
+            const servingOption = document.querySelector('input[name="serving"]:checked').value;
+            const price = 30;
+
+            let cart = getCart();
+            let existingItemIndex = cart.findIndex(item => item.name === "Gulab Jamun" && item.serving === servingOption);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += qty;
+            } else {
+                cart.push({
+                    name: "Gulab Jamun",
+                    quantity: qty,
+                    serving: servingOption,
+                    price: price
+                });
+            }
+
+            saveCart(cart);
+            updateCartCount();
+
+            alert(`Added ${qty} Gulab Jamun (${servingOption}) to your cart!`);
+        }
+
+        function openCart() {
+            window.location.href = 'cart.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+
+</body>
+</html>
+

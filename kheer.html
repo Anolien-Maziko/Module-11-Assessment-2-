@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant App | Desserts | Kheer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fontawesome/css/all.css">
+    <style>
+        /* General spacing for recipe sections */
+        .recipe-details-meta,
+        .recipe-description,
+        .serving-options,
+        .quantity-controls,
+        .add-to-cart {
+            margin: 20px 0;
+        }
+
+        /* Serving options radio buttons */
+        .serving-options label {
+            display: block;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        /* Quantity controls layout */
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .quantity-controls input {
+            width: 40px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Add to cart button styling */
+        .add-to-cart button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .add-to-cart button:hover {
+            background-color: #cf711f;
+        }
+
+        /* Cart icon styling */
+        .cart-icon {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .cart-icon .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #e67e22;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 50%;
+            padding: 2px 7px;
+        }
+
+        /* Body padding to avoid overlap with fixed header */
+        body.body-recipes {
+            padding-top: 60px;
+        }
+
+        /* Header styling */
+        .header {
+            position: fixed;
+            width: 100%;
+            height: 50px;
+            top: 0;
+            background-color: black;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* center logo */
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .header a.back-arrow {
+            position: absolute;
+            left: 10px;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+        }
+
+        .header img {
+            height: 30px;
+        }
+    </style>
+</head>
+
+<body class="body-recipes">
+
+    <!-- Header with back button and centered logo -->
+    <div class="header">
+        <a href="desserts.html" class="back-arrow" title="Back to Desserts">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <img src="images/logo-text.png" alt="Logo">
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="openCart()" title="View Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </div>
+
+    <div id="recipe">
+
+        <div class="recipe-details">
+            <img src="images/kheer.png" alt="Kheer">
+
+            <h1>Kheer</h1>
+
+            <!-- Price -->
+            <div class="recipe-details-meta">
+                <p><strong>Price:</strong> R35</p>
+            </div>
+
+            <!-- Description -->
+            <div class="recipe-description">
+                <p>
+                    Kheer is a creamy Indian rice pudding simmered in milk and delicately flavored with cardamom,
+                    garnished with nuts and saffron for a rich, festive dessert.
+                </p>
+            </div>
+
+            <!-- Serving Options -->
+            <div class="serving-options">
+                <h3>Choose Your Serving Option:</h3>
+                <label>
+                    <input type="radio" name="serving" value="Small Bowl" checked> Small Bowl
+                </label>
+                <label>
+                    <input type="radio" name="serving" value="Medium Bowl"> Medium Bowl
+                </label>
+                <label>
+                    <input type="radio" name="serving" value="Large Bowl"> Large Bowl
+                </label>
+            </div>
+
+            <!-- Quantity Controls -->
+            <div class="quantity-controls">
+                <button onclick="decreaseQuantity()">-</button>
+                <input type="text" id="quantity" value="1" readonly>
+                <button onclick="increaseQuantity()">+</button>
+            </div>
+
+            <!-- Add to Cart -->
+            <div class="add-to-cart">
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for cart functionality -->
+    <script>
+        function increaseQuantity() {
+            const qty = document.getElementById("quantity");
+            qty.value = parseInt(qty.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const qty = document.getElementById("quantity");
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function addToCart() {
+            const qty = parseInt(document.getElementById("quantity").value);
+            const servingOption = document.querySelector('input[name="serving"]:checked').value;
+            const price = 35; // Kheer price
+
+            let cart = getCart();
+
+            const existingItemIndex = cart.findIndex(item => item.name === "Kheer" && item.serving === servingOption);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += qty;
+            } else {
+                cart.push({
+                    name: "Kheer",
+                    quantity: qty,
+                    serving: servingOption,
+                    price: price
+                });
+            }
+
+            saveCart(cart);
+            updateCartCount();
+
+            alert(`Added ${qty} Kheer (${servingOption}) to your cart!`);
+        }
+
+        function openCart() {
+            window.location.href = 'cart.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+
+</body>
+</html>
+
